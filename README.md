@@ -1,23 +1,56 @@
-# stroke-prediction-ML-project
-using python for data visualization and preprocessing
+# Stroke Prediction Using Machine Learning
+
+A beginner-friendly healthcare data-science project exploring the Stroke Prediction Dataset through exploratory data analysis, data preprocessing, class-imbalance handling, and baseline machine-learning model evaluation.
+
+> **Disclaimer:** This project is for educational purposes only. It is not a medical diagnostic tool and must not be used to make medical decisions.
 
 ## Project Overview
 
-This project focuses on Exploratory Data Analysis (EDA) and data preprocessing using the Stroke Prediction Dataset.
+The objective is to explore patterns in a public stroke dataset and build baseline models to classify the target variable `stroke`:
 
-The main objective is to explore healthcare data, identify important patterns and relationships, handle missing values and class imbalance, and prepare a clean dataset for future machine learning applications in stroke prediction.
+- `0` — No stroke recorded
+- `1` — Stroke recorded
+
+The project demonstrates a typical machine-learning workflow, from initial data inspection to model evaluation and recommendations.
+
+## Objectives
+
+- Inspect the dataset and identify missing values and class imbalance.
+- Explore target distribution and selected demographic/health-related features.
+- Clean and prepare the data for modelling.
+- Encode categorical variables using one-hot encoding.
+- Scale selected numerical features.
+- Apply random oversampling to the training data only.
+- Train and compare baseline machine-learning approaches.
+- Interpret results using multiple evaluation metrics.
 
 ## Dataset
 
-- **Dataset:** Stroke Prediction Dataset
-- **Source:** Kaggle
-- **Target Variable:** `stroke`
-- **0:** No Stroke
-- **1:** Stroke
+**Dataset:** Stroke Prediction Dataset (Kaggle)  
+**Target column:** `stroke`
 
-The dataset contains demographic information and medical-related features such as age, hypertension, heart disease, average glucose level, BMI, and smoking status.
+The notebook expects the CSV file at:
 
-## Technologies & Libraries
+```text
+data/healthcare-dataset-stroke-data.csv
+```
+
+If the dataset's license or Kaggle terms do not permit redistribution, do not upload the CSV. Download it from its original Kaggle page and place it in the `data/` folder locally. Add the exact source URL to this README after confirming the dataset page you used.
+
+## Repository Structure
+
+```text
+stroke-prediction-ml-project/
+├── data/
+│   └── healthcare-dataset-stroke-data.csv
+├── notebooks/
+│   └── stroke-prediction-ml-project-professional.ipynb
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## Technologies
 
 - Python
 - Pandas
@@ -26,75 +59,93 @@ The dataset contains demographic information and medical-related features such a
 - Seaborn
 - Scikit-learn
 - Imbalanced-learn
+- Jupyter Notebook
 
-## Project Workflow
+## Workflow
 
-### 1. Data Loading & Initial Inspection
-- Imported the required Python libraries.
-- Loaded the dataset using Pandas.
-- Inspected the dataset using `head()`, `info()`, and `describe()`.
+1. **Data loading and inspection** — inspect sample rows, data types, and summary statistics.
+2. **Exploratory data analysis** — visualize the target distribution, selected categorical variables, numerical distributions, and correlations.
+3. **Data cleaning** — inspect missing values and duplicates, remove the identifier, and review glucose-level outliers.
+4. **Train-test split** — create stratified training and test sets.
+5. **Categorical encoding** — apply one-hot encoding to nominal features.
+6. **Feature scaling** — standardize selected numerical columns.
+7. **Class imbalance handling** — apply RandomOverSampler to training data only.
+8. **Model training** — train Logistic Regression, KNN, and an educational Linear Regression baseline.
+9. **Evaluation** — compare accuracy, precision, recall, F1-score, ROC-AUC, and confusion matrices.
+10. **Recommendations** — outline additional models and validation improvements.
 
-### 2. Exploratory Data Analysis (EDA)
-- Analyzed stroke class distribution.
-- Visualized categorical features using countplots.
-- Explored numerical distributions using histograms and KDE plots.
-- Created a correlation heatmap to examine relationships between numerical features.
+## Baseline Model Results
 
-### 3. Data Cleaning
-- Handled missing BMI values using median imputation.
-- Removed duplicate records.
-- Removed the unnecessary ID column.
-- Investigated glucose-level outliers using boxplots and the IQR method.
+The notebook's saved evaluation results are:
 
-### 4. Feature Transformation
-- Applied One-Hot Encoding to categorical variables.
-- Converted categorical features into numerical representations.
-- Reset the DataFrame index.
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 73.58% | 13.33% | 80.00% | 22.86% | 83.83% |
+| Linear Regression* | 72.21% | 12.97% | 82.00% | 22.40% | 84.06% |
+| KNN | 85.81% | 10.08% | 24.00% | 14.20% | 59.98% |
 
-### 5. Data Splitting
-- Separated features (X) and target (y).
-- Split the dataset into 80% training and 20% testing sets.
-- Used `random_state=42` and stratification to preserve class proportions.
+*Linear Regression is designed for continuous-value prediction, not binary classification. It is included only as an educational comparison and should not be considered a proper classifier.*
 
-### 6. Feature Scaling
-- Applied StandardScaler to age, average glucose level, and BMI.
-- Fitted the scaler on training data only.
-- Transformed both training and testing data.
+Among the two proper classifiers evaluated, Logistic Regression is the stronger initial baseline by recall, F1-score, and ROC-AUC. KNN has higher accuracy but much lower recall. Logistic Regression's low precision indicates that many predicted positive cases are false positives.
 
-### 7. Handling Class Imbalance
-- Identified the imbalance between stroke and non-stroke cases.
-- Applied Random Oversampling to the training data.
-- Balanced the training classes from 3,888 vs. 199 to 3,888 vs. 3,888.
-- Kept the testing data unchanged to ensure fair evaluation.
+Accuracy alone is not sufficient for an imbalanced classification problem. These results are specific to this dataset and split and do not establish clinical performance.
 
-## Key Findings
+## Machine-Learning Models: Overview
 
-- The dataset contains a significant imbalance between stroke and non-stroke cases.
-- Age, hypertension, heart disease, and glucose levels are important features to investigate in relation to stroke.
-- BMI contains missing values that require preprocessing.
-- Random Oversampling successfully balanced the training classes.
+The notebook implements Logistic Regression and KNN as classifiers, and includes Linear Regression only as an educational baseline.
 
-## Limitations
+Additional algorithms worth testing in future work:
 
-- Random Oversampling duplicates existing minority-class records and may increase the risk of overfitting.
-- Correlation does not imply causation.
-- The project focuses on data analysis and preprocessing rather than building a clinically validated diagnostic system.
+| Model | Overview |
+|---|---|
+| Decision Tree | Learns interpretable decision rules and can capture non-linear patterns. |
+| Random Forest | Combines multiple decision trees to improve generalization. |
+| Support Vector Machine (SVM) | Learns a decision boundary; feature scaling and tuning are important. |
+| Gaussian Naive Bayes | Fast probabilistic baseline based on a feature-independence assumption. |
+| Gradient Boosting | Builds an ensemble of trees sequentially. |
+| XGBoost / LightGBM / CatBoost | Optimized gradient-boosting methods commonly used for structured data. |
 
-## Conclusion
+These are recommendations for future experiments, not results already produced by this project.
 
-This project demonstrates the importance of data exploration, cleaning, visualization, and preprocessing in healthcare-related machine learning applications.
+## Installation and Usage
 
-The final dataset has been prepared for future machine learning experiments aimed at predicting stroke risk.
+1. Clone or download this repository.
+2. Create and activate a virtual environment (recommended).
+3. Install dependencies:
 
-## Disclaimer
+```bash
+pip install -r requirements.txt
+```
 
-This project is for educational and research purposes only. It is not intended to provide medical diagnoses or replace professional medical advice.
+4. Put the dataset CSV in the `data/` directory, if permitted by its license.
+5. Launch Jupyter:
+
+```bash
+jupyter notebook
+```
+
+6. Open the notebook inside `notebooks/` and run the cells in order.
+
+## Important Methodological Notes
+
+- Random oversampling is applied to the training set only; the test set remains untouched.
+- The original notebook fills missing BMI values before splitting. This can cause data leakage because the median uses information from the full dataset. A future revision should fit the imputer on training data only, ideally inside a preprocessing pipeline.
+- The notebook's model comparison includes Linear Regression for educational continuity, but binary classification should be compared using classification algorithms.
+- Threshold tuning and model selection should use validation data or cross-validation, not the final test set.
+- Correlation and descriptive plots show associations, not causation.
+
+## Future Improvements
+
+- Add Decision Tree, Random Forest, SVM, and Gradient Boosting models.
+- Use cross-validation and hyperparameter tuning.
+- Build a leakage-safe preprocessing and resampling pipeline.
+- Compare precision-recall curves and inspect confusion matrices.
+- Evaluate probability calibration and threshold trade-offs.
+- Document dataset limitations and external validation requirements.
 
 ## Author
 
-Computer and Data Science Graduate  
-Artificial Intelligence
+**Abdelrhman Fathy**  
+Computer and Data Science Graduate — Artificial Intelligence
 
-## License
-
-This project is available for educational and learning purposes.
+Add your GitHub profile URL here.
