@@ -1,4 +1,4 @@
-# stroke-prediction-data-analysis
+# stroke-prediction-ML-project
 using python for data visualization and preprocessing
 
 ## Project Overview
