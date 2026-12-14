@@ -147,7 +147,7 @@ jupyter notebook
 
 ## Author
 
-**Abdelrhman Fathy**  
+**Abdelrhman Ahmed Fathy**  
 Computer and Data Science Graduate — Artificial Intelligence
 
-Add your GitHub profile URL here.
+ GitHub profile " https://github.com/Abdelrahman20244 "
