@@ -41,10 +41,12 @@ If the dataset's license or Kaggle terms do not permit redistribution, do not up
 
 ```text
 stroke-prediction-ml-project/
-├── data/
+├── dataset/
 │   └── healthcare-dataset-stroke-data.csv
-├── notebooks/
+├── notebook/
 │   └── stroke-prediction-ml-project-professional.ipynb
+├── images /
+│   └── ....
 ├── README.md
 ├── requirements.txt
 └── .gitignore
